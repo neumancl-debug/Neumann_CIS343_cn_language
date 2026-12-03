@@ -1,0 +1,4 @@
+print 0 and true;
+print "hello" and true;
+print 5 and "hello";
+

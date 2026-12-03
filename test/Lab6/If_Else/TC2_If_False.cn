@@ -1,0 +1,6 @@
+var x = 100;
+
+if (x < 15) {
+    print "this should not print";
+}
+print "this should print";

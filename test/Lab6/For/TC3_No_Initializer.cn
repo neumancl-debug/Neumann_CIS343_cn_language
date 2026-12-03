@@ -1,0 +1,5 @@
+var x = 100;
+
+for (; x >= 95; x = x - 1){
+    print x;
+}

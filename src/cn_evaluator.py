@@ -3,6 +3,9 @@ from token_type import TokenType
 from error_handling import RuntimeError, ErrorHandler
 from Environment import Environment
 
+class BreakSignal(Exception):
+    pass
+
 # Interpreter class for evaluating expressions and executing statements.
 class Interpreter:
     
@@ -180,3 +183,34 @@ class Interpreter:
                 self.execute(statement)
         finally:
             self.environment = previous
+
+    # Visits an if statement, evaluates the condition, and executes the appropriate branch based on the condition's truthiness.
+    def visit_if_stmt(self, stmt):
+        if self.is_truthy(self.evaluate(stmt.condition)):
+            self.execute(stmt.then_branch)
+        elif stmt.else_branch is not None:
+            self.execute(stmt.else_branch)
+
+    # Visits a logical expression, evaluates the left-hand side, and applies short-circuit evaluation based on the operator.
+    def visit_logical_expr(self, expr):
+        left = self.evaluate(expr.left)
+
+        if expr.operator.type == TokenType.OR:
+            if self.is_truthy(left):
+                return left
+        else:
+            if not self.is_truthy(left):
+                return left
+
+        return self.evaluate(expr.right)
+
+    # Visits a while statement, evaluates the condition, and executes the body as long as the condition is truthy.
+    def visit_while_stmt(self, stmt):
+        while self.is_truthy(self.evaluate(stmt.condition)):
+            try:
+                self.execute(stmt.body)
+            except BreakSignal:
+                break
+    # Visits a break statement, raises a BreakSignal to exit the nearest enclosing loop.
+    def visit_break_stmt(self, stmt):
+        raise BreakSignal()

@@ -1,0 +1,11 @@
+var x = 75;
+
+if (x < 30) {
+        print "x is less than 30";
+    } else {
+        if ( x < 50){
+            print "x is greater than 30 but less than 50";
+        } else {
+            print "x is greater than 50";
+        }
+}

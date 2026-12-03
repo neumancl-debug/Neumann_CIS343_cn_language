@@ -1,0 +1,4 @@
+print "" or false;
+print false or 20;
+print "success" or "failure";
+print true or 65;

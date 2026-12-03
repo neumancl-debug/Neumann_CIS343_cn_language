@@ -12,6 +12,7 @@ class Environment:
     def define(self, name, value):
         self.values[name] = value
 
+    def get(self, token):
     # Retrieves the value of a variable by its token. If the variable is not found in the current environment
         name = token.lexeme
 

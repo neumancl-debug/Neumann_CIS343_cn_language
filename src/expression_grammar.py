@@ -66,9 +66,37 @@ class Assign(Expression):
     def accept(self, visitor):
         return visitor.visit_assign_expr(self)
 
-class Block(Stmt):
+class Block(Stmt):  
     def __init__(self, statements):
         self.statements = statements
     def accept(self, visitor):
         return visitor.visit_block_stmt(self)
+
+class If(Stmt):
+    def __init__(self, condition, then_branch, else_branch):
+        self.condition = condition
+        self.then_branch = then_branch
+        self.else_branch = else_branch
+    def accept(self, visitor):
+        return visitor.visit_if_stmt(self)
     
+class Logical(Expr):
+    def __init__(self, left, operator, right):
+        self.left = left
+        self.operator = operator
+        self.right = right
+    def accept(self, visitor):
+        return visitor.visit_logical_expr(self)
+    
+class While(Stmt):
+    def __init__(self, condition, body):
+        self.condition = condition
+        self.body = body
+    def accept(self, visitor):
+        return visitor.visit_while_stmt(self)
+
+class Break(Stmt):
+    def __init__(self, keyword):
+        self.keyword = keyword
+    def accept(self, visitor):
+        return visitor.visit_break_stmt(self)

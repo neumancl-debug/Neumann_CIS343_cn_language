@@ -1,0 +1,14 @@
+for (var x = 1; x <= 2; x = x + 1) {
+    var y = 1;
+
+    while (y <= 5) {
+        if (y == 3) {
+            break;
+        }
+
+        print y;
+        y = y + 1;
+    }
+
+    print x;
+}

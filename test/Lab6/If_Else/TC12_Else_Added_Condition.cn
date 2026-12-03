@@ -1,0 +1,6 @@
+if (x > 5) {
+    print "Greater";
+}
+else (x < 5) {
+    print "Smaller";
+}

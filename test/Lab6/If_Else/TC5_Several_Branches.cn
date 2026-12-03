@@ -1,0 +1,21 @@
+var score = 20;
+if (score <= 100){
+    print "Score is low";
+} else {
+    print "Score is high";
+}
+
+
+score  = 100;
+if (score <= 100){
+    print "Score is low";
+} else {
+    print "Score is high";
+}
+
+score = 150;
+if (score <= 100){
+    print "Score is low";
+} else {
+    print "Score is high";
+}

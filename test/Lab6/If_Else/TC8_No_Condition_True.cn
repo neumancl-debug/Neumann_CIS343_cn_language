@@ -1,0 +1,13 @@
+var x = 2;
+
+if (x > 10) {
+    print "if";
+}
+if (x > 3) {
+    print "if2";
+}
+if (x <2) {
+    print "if3";
+}
+
+print "Finished";

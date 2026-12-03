@@ -1,0 +1,11 @@
+for (var x = 1; x <= 3; x = x + 1) {
+    print x;
+
+    for (var y = 1; y <= 5; y = y + 1) {
+        if (y == 3) {
+            break;
+        }
+
+        print y;
+    }
+}

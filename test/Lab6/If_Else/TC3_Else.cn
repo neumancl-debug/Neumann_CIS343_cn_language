@@ -1,0 +1,7 @@
+var variable = 20;
+
+if (variable == 20){
+    print "variable is 20";
+} else {
+    print "variable is not 20";
+}

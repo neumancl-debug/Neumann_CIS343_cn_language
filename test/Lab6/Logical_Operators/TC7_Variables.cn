@@ -1,0 +1,8 @@
+var x = 10;
+var y = "hello";
+var z = true;
+
+print x and y;
+print y or x;
+print false and z;
+print x or y and z;

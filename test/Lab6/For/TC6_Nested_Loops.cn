@@ -1,0 +1,7 @@
+for (var x = 1; x <= 3; x = x + 1) {
+    print x;
+
+    for (var y = 5; y >= x; y = y - 1) {
+        print y;
+    }
+}

@@ -1,0 +1,12 @@
+var x = 5;
+var y = 15;
+
+if (x > 0){
+    if (y > 0){
+        print "Both positive";
+    } else {
+        print "Only x is positive";
+    }
+} else {
+    print "x is not positive";
+}

@@ -1,0 +1,9 @@
+var x = 1;
+
+for (; ; x = x + 1) {
+    print x;
+
+    if (x == 4) {
+        break;
+    }
+}

@@ -1,0 +1,11 @@
+var a = true;
+var b = 0;
+
+while (a) {
+    print b;
+    b = b + 1;
+
+    if (b == 5){
+        a = false;
+    }
+}

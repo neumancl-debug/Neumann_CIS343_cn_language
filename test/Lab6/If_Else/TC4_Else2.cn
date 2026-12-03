@@ -1,0 +1,7 @@
+var hello = 150;
+
+if (hello <= 100) {
+    print "hello";
+} else {
+    print "goodbye";
+}

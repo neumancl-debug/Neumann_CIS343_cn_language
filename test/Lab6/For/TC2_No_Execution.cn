@@ -1,0 +1,4 @@
+for (var x = 10; x < 5; x = x + 1) {
+    print x;
+}
+print "no loop";
