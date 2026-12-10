@@ -100,3 +100,26 @@ class Break(Stmt):
         self.keyword = keyword
     def accept(self, visitor):
         return visitor.visit_break_stmt(self)
+
+class Function(Stmt):
+    def __init__(self, name, params, body):
+        self.name = name
+        self.params = params
+        self.body = body
+    def accept(self, visitor):
+        return visitor.visit_function_stmt(self)
+
+class Call(Expr):
+    def __init__(self, callee, paren, arguments):
+        self.callee = callee
+        self.paren = paren
+        self.arguments = arguments
+    def accept(self, visitor):
+        return visitor.visit_call_expr(self)
+
+class Return(Stmt):
+    def __init__(self, keyword, value):
+        self.keyword = keyword
+        self.value = value
+    def accept(self, visitor):
+        return visitor.visit_return_stmt(self)

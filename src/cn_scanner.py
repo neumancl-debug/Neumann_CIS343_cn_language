@@ -32,7 +32,8 @@ class Scanner:
             "var": TokenType.VAR,
             "while": TokenType.WHILE,
             "const": TokenType.CONST,
-            "break": TokenType.BREAK
+            "break": TokenType.BREAK,
+            "comma": TokenType.COMMA
         }
 
     # Scan the source code and return the tokens
@@ -82,6 +83,8 @@ class Scanner:
             self.add_token(TokenType.SLASH)
         elif c=="%":
             self.add_token(TokenType.MODULO)
+        elif c ==",":
+            self.add_token(TokenType.COMMA)
         
         # Handle operators with two characters
         elif c =="!":

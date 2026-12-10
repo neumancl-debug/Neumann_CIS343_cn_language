@@ -1,6 +1,5 @@
 # Entry point for the CN programming language interpreter, integrates the scanner and error handling
 import sys
-
 from cn_evaluator import Interpreter
 from error_handling import ErrorHandler
 from cn_scanner import Scanner
@@ -51,6 +50,8 @@ def run_source(source):
     ErrorHandler.has_error = False
 
     tokens = Scanner(source).scan_tokens()
+    '''for token in tokens:
+        print(token.type)'''
     parser = Parser(tokens)
     statements = parser.parse()
 

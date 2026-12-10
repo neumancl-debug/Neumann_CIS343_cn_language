@@ -2,6 +2,8 @@ from expression_grammar import Binary, Unary, Literal, Grouping, Expression, Pri
 from token_type import TokenType
 from error_handling import RuntimeError, ErrorHandler
 from Environment import Environment
+from cn_function import CN_Function, Callable, ReturnException
+from cn_native import CNNativeClock, CNNativeIsNumber, CNError
 
 class BreakSignal(Exception):
     pass
@@ -12,6 +14,9 @@ class Interpreter:
     # Initializes the interpreter with a global environment for variable storage.
     def __init__(self):
         self.environment = Environment()
+        self.environment.define("clock", CNNativeClock())
+        self.environment.define("error", CNError())
+        self.environment.define("isNumber", CNNativeIsNumber())
 
     # Evaluates an expression and returns its value.
     def visit_literal_expr(self, expr):
@@ -214,3 +219,31 @@ class Interpreter:
     # Visits a break statement, raises a BreakSignal to exit the nearest enclosing loop.
     def visit_break_stmt(self, stmt):
         raise BreakSignal()
+
+    def visit_function_stmt(self, stmt):
+        function = CN_Function(stmt, self.environment)
+        self.environment.define(stmt.name.lexeme, function)
+        return function
+
+    def visit_call_expr(self, expr):
+        callee = self.evaluate(expr.callee)
+
+        arguments = []
+        for argument in expr.arguments:
+            arguments.append(self.evaluate(argument))
+
+        if not isinstance(callee, Callable):
+            raise RuntimeError(expr.paren, "Can only call functions.")
+
+        function = callee
+        if len(arguments) != function.arity():
+            raise RuntimeError(expr.paren, f"Expected {function.arity()} arguments but got {len(arguments)}.")
+
+        return callee.call(self, arguments, expr.paren)
+
+    def visit_return_stmt(self, stmt):
+        value = None
+        if stmt.value is not None:
+            value = self.evaluate(stmt.value)
+
+        raise ReturnException(value)

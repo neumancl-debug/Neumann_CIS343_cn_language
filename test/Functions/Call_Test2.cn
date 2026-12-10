@@ -1,0 +1,22 @@
+
+# Test 2: Function arguments and errors
+
+fun multiply(a, b) {
+    print a * b;
+}
+
+fun divide(a, b) {
+    print a / b;
+}
+
+fun display(message) {
+    print message;
+}
+
+# Correct function calls
+multiply(5, 4);
+divide(20, 4);
+display("Functions are working!");
+
+# Incorrect number of arguments
+multiply(5,4,3);

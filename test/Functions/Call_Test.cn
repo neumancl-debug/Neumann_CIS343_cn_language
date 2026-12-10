@@ -1,0 +1,35 @@
+
+# Test 1: Basic function execution
+
+# Function with no parameters
+fun greet() {
+    print "Hello from CN!";
+}
+
+# Function with one parameter
+fun greetPerson(name) {
+    print "Hello " + name;
+}
+
+# Function with multiple parameters
+fun add(a, b) {
+    print a + b;
+}
+
+# Function with local variables
+fun calculate(a, b) {
+    var result = a * b;
+    print result;
+}
+
+# Call the functions
+greet();
+
+greetPerson("Alex");
+greetPerson("Sam");
+
+add(10, 5);
+add(20, 30);
+
+calculate(4, 5);
+calculate(6, 7);

@@ -1,0 +1,6 @@
+fun greet() {
+    print "Hello!";
+}
+
+var result = greet();
+print result;

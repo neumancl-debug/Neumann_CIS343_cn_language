@@ -1,0 +1,35 @@
+fun is_prime(n){
+  if (!isNumber(n)) {
+        error("Input must be a number.");
+    }
+  if (n < 1) {
+    error("Input must be a positive integer");
+  }
+  if (n % 1 != 0){
+    error("Input must be a whole number.");
+  }
+  if (n < 2){
+    return "not a prime number";
+  }
+
+  var i = 2;
+  
+  while (i * i <=n){
+    if (n % i == 0){
+        return "not a prime number";
+    }
+    i = i + 1;
+  }
+  return "is a prime number";
+}
+
+
+print is_prime(2);    #is prime
+print is_prime(1021); #is prime
+print is_prime(1023); #not prime
+print is_prime(9);    #not prime
+print is_prime(3.14); #error
+print is_prime(0);    #error
+print is_prime(-3);   #error
+print is_prime("42"); #error
+print is_prime(201);

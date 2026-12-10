@@ -1,6 +1,6 @@
 from error_handling import ErrorHandler
 from token_type import TokenType
-from expression_grammar import Binary, Break, If, Literal, Grouping, Logical, Unary, Expression, Print, Var, Variable, Assign, Block, While
+from expression_grammar import Binary, Break, Call, Function, If, Literal, Grouping, Logical, Return, Unary, Expression, Print, Var, Variable, Assign, Block, While
 
 class ParseError(Exception):
     pass
@@ -106,7 +106,7 @@ class Parser:
             right = self.unary()
             return Unary(operator, right)
 
-        return self.primary()
+        return self.call()
 
     # Parse primary expressions (literals and grouped expressions)
     def primary(self):
@@ -204,7 +204,16 @@ class Parser:
 
         if self.match(TokenType.BREAK):
             return self.break_statement()
-        
+
+        if self.match(TokenType.RETURN):
+            keyword = self.previous()
+            value = None
+            if not self.check(TokenType.SEMICOLON):
+                value = self.expression()
+                
+            self.consume(TokenType.SEMICOLON, "Expect ';' after return value.")
+            return Return(keyword, value)
+
         return self.expression_statement()
 
     # Parses a print statement, which consists of the 'print' keyword followed by an expression and a semicolon.
@@ -222,6 +231,9 @@ class Parser:
     # Parses a variable declaration statement, which consists of the 'var' keyword, an identifier, an optional initializer, and a semicolon.
     def declaration(self):
         try:
+            if self.match(TokenType.FUN):
+                return self.function_declaration()
+            
             if self.match(TokenType.VAR):
                 return self.var_declaration()
             return self.statement()
@@ -366,3 +378,54 @@ class Parser:
         if self.loop_depth == 0:
             raise self.error(keyword, "Cannot use 'break' outside of a loop.")
         return Break(keyword)
+
+    def function_declaration(self):
+        name = self.consume(TokenType.IDENTIFIER, "Expect function name.")
+        self.consume(TokenType.LEFT_PAREN, "Expect '(' after function name.")
+        parameters = []
+        if not self.check(TokenType.RIGHT_PAREN):
+            while True:
+                if len(parameters) >= 255:
+                    raise self.error(self.peek(), "Cannot have more than 255 parameters.")
+                parameters.append(self.consume(TokenType.IDENTIFIER, "Expect parameter name."))
+                if not self.match(TokenType.COMMA):
+                    break
+        self.consume(TokenType.RIGHT_PAREN, "Expect ')' after parameters.")
+
+        self.consume(TokenType.LEFT_BRACE, "Expect '{' before function body.")
+        body = self.block()
+        return Function(name, parameters, body)
+
+    def parameters(self):
+        parameters = []
+        if not self.check(TokenType.RIGHT_PAREN):
+            while True:
+                if len(parameters) >= 255:
+                    raise self.error(self.peek(), "Cannot have more than 255 parameters.")
+                parameters.append(self.consume(TokenType.IDENTIFIER, "Expect parameter name."))
+                if not self.match(TokenType.COMMA):
+                    break
+        return parameters
+
+    def call(self):
+        expr = self.primary()
+
+        while True:
+            if self.match(TokenType.LEFT_PAREN):
+                expr = self.finish_call(expr)
+            else:
+                break
+
+        return expr
+
+    def finish_call(self, callee):
+        arguments = []
+        if not self.check(TokenType.RIGHT_PAREN):
+            while True:
+                if len(arguments) >= 255:
+                    raise self.error(self.peek(), "Cannot have more than 255 arguments.")
+                arguments.append(self.expression())
+                if not self.match(TokenType.COMMA):
+                    break
+        paren = self.consume(TokenType.RIGHT_PAREN, "Expect ')' after arguments.")
+        return Call(callee, paren, arguments)
